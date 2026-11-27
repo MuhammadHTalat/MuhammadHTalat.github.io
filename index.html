@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Haseef Talat – Portfolio</title>
+<meta name="description" content="Portfolio of Muhammad Haseef Talat, first-year Mechanical Engineering student at the University of Lancashire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, first person — a student showing real work, no hype
+   IDEA: an engineering drawing sheet — white paper, ink lines, a title block, layout-fluid blue
+   PICTURE: the marking gauge render framed as a drawing sheet with a title block
+   COLOUR and TYPE: white paper, graphite ink, Dykem layout blue accent, steel-grey bands; Barlow Condensed + Barlow
+   LAYOUT: hero sheet, projects grid of photo cards, skills + experience, education, certificates, contact band */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1e23,#e9ecef);--muted:light-dark(#5b6370,#a3abb7);
+--line:light-dark(#d5dae1,#2d323a);--band:light-dark(#eef1f4,#1a1d22);--blue:light-dark(#1f4fd1,#7d9cff);--card:light-dark(#ffffff,#181b20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,58px)}h2{font-size:clamp(32px,4vw,44px);margin-bottom:22px}h3{font-size:24px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.grey{background:var(--band)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px)}
+nav b{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:21px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:8px 2px}nav a:hover{color:var(--blue)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:19px;color:var(--muted);margin:18px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--blue);border-radius:6px;font-weight:600;text-decoration:none}
+.btn.solid{background:var(--blue);color:#fff}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sheet{border:2px solid var(--ink);padding:10px;background:var(--card);position:relative}
+.sheet img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#46505f}
+.tblock{display:grid;grid-template-columns:2fr 1fr 1fr;border:2px solid var(--ink);border-top:0;font-size:13.5px}
+.tblock div{padding:6px 10px;border-left:1px solid var(--ink)}.tblock div:first-child{border-left:0}
+.tblock small{display:block;color:var(--muted);font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.facts div{background:var(--bg);padding:16px}
+.facts strong{display:block;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:34px;line-height:1;color:var(--blue)}
+.facts span{color:var(--muted);font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.pics{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:var(--line)}
+.pics img{display:block;width:100%;height:220px;object-fit:cover;background:#46505f}
+.card .body{padding:18px 20px 20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;padding:0;list-style:none}
+.tags li{font-size:13.5px;font-weight:600;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);padding:3px 9px;border-radius:99px}
+.card ul.did{margin:0 0 12px;padding-left:18px}.learn{border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}
+.lab .head{background:var(--blue);color:#fff;padding:26px 20px}
+.lab .head p{color:#dfe7ff;margin:6px 0 0}
+.bars{margin:6px 0 14px}.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr);align-items:center;gap:10px;font-size:14px;margin:6px 0}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.skills h3{margin:16px 0 8px}.skills h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:7px 12px;font-weight:500}
+.job{border-left:3px solid var(--line);padding:0 0 18px 18px;margin-bottom:6px}
+.job h3{font-size:22px}.job .when{color:var(--muted);font-size:14.5px;margin:2px 0 6px}.job ul{margin:0;padding-left:18px}
+.edu{display:grid;gap:14px}
+.edu div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.edu b{font-weight:600}.edu .g{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:24px;color:var(--blue);text-align:right;white-space:nowrap}
+.edu small{grid-column:1/-1;color:var(--muted);font-size:15px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.cert{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cert img{display:block;width:100%;aspect-ratio:550/425;object-fit:cover;border-bottom:1px solid var(--line)}
+.cert div{padding:14px 16px}.cert b{display:block;line-height:1.3}.cert span{display:block;color:var(--muted);font-size:14px;margin:4px 0 8px}
+.cert a{font-weight:600;font-size:14.5px;margin-right:12px}
+footer{background:#1b1e23;color:#e9ecef}footer a{color:#9db4ff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end}
+footer p{color:#b9c0ca}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero .sheet{order:-1}.tblock{grid-template-columns:1fr 1fr}.tblock div:first-child{grid-column:1/-1;border-bottom:1px solid var(--ink)}.tblock div:nth-child(2){border-left:0}.pics img{height:180px}nav a{font-size:15px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Haseef Talat</b><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Muhammad Haseef Talat</h1>
+      <p class="lead">First-year Mechanical Engineering student at the University of Lancashire. I enjoy both design and manufacturing, from CAD in SolidWorks and Fusion 360 to turning, milling and CNC. I'm looking for a summer 2027 engineering internship.</p>
+      <div class="btns"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="Muhammad_Haseef_Talat_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></div>
+    </div>
+    <figure class="sheet" style="margin:0">
+      <img src="img/gauge-render.jpg" alt="CAD render of a wood marking gauge with a brass head and wooden handle, designed by Haseef">
+      <div class="tblock"><div><small>Title</small>Wood marking gauge</div><div><small>Software</small>CAD</div><div><small>Drawn by</small>M. H. Talat</div></div>
+    </figure>
+  </div>
+  <div class="facts">
+    <div><strong>D*D*D</strong><span>BTEC Level 3 Extended Diploma in Engineering</span></div>
+    <div><strong>BEng</strong><span>Mechanical Engineering, Year 1</span></div>
+    <div><strong>2</strong><span>Work placements: electrical manufacturing and automotive</span></div>
+    <div><strong>4</strong><span>Certificates in Arduino and cybersecurity</span></div>
+  </div>
+</div></header>
+
+<section class="band grey" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="grid" id="projectGrid"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap two">
+  <div class="skills">
+    <h2>Skills</h2>
+    <h3>Technical</h3>
+    <ul class="chips"><li>SolidWorks</li><li>Fusion 360</li><li>Sheet metal design</li><li>Engineering drawings</li><li>Turning (lathe)</li><li>Milling</li><li>Drilling</li><li>Basic CNC programming</li><li>Basic welding</li><li>PLC programming</li><li>Arduino / microcontrollers</li><li>Materials testing</li><li>Precision measurement</li></ul>
+    <h3>Working with people</h3>
+    <ul class="chips"><li>Team leadership</li><li>Teamwork</li><li>Communication</li><li>Problem solving</li><li>Attention to detail</li><li>Health &amp; safety</li></ul>
+  </div>
+  <div>
+    <h2>Work experience</h2>
+    <div class="job"><h3>Anord Mardix</h3><div class="when">Breaker Assembly Team Member · April – May 2024</div>
+      <ul><li>Assembled and tested electrical breakers as part of the breaker assembly team</li><li>Worked to quality and safety standards in large-scale production</li><li>Learned how mechanical and electrical systems come together</li></ul></div>
+    <div class="job"><h3>Clock Garage</h3><div class="when">Engineering Assistant · February – March 2022</div>
+      <ul><li>Assisted with MOT checks and car servicing</li><li>Used tools and diagnostic processes on real vehicles</li><li>Developed an understanding of real-world mechanical systems</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band grey" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <div><b>University of Lancashire — BEng Mechanical Engineering</b><span class="g">2026 – present</span>
+      <small>Semester 1: Engineering Analysis, Fundamentals of Engineering Science, Engineering Practice. Semester 2: Design and Sustainability, Mechanical Engineering Applications, Mechanical Engineering Science.</small></div>
+    <div><b>Blackburn College — BTEC Level 3 National Extended Diploma in Engineering</b><span class="g">D*D*D</span>
+      <small>2025 – 2026 · Team leader on the desk tidy manufacturing project, PLC and microcontroller programming, metal materials testing.</small></div>
+    <div><b>Blackburn College — BTEC Level 3 National Foundation Diploma in Engineering</b><span class="g">D</span>
+      <small>2024 – 2025 · Machining on lathes and milling machines, solid and sheet metal CAD in Fusion 360.</small></div>
+    <div><b>Blackburn College — BTEC Level 2 Diploma in Engineering</b><span class="g">D*D</span><small>2023 – 2024</small></div>
+    <div><b>GCSEs</b><span class="g">Maths 5 · English 4</span><small>Also Combined Science (4–5) and History (4).</small></div>
+  </div>
+</div></section>
+
+<section class="band" id="certificates"><div class="wrap">
+  <h2>Certificates</h2>
+  <div class="certs" id="certGrid"></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2 style="margin-bottom:10px">Get in touch</h2>
+    <p>I'm looking for a summer 2027 engineering internship. Email me and I'll get back to you quickly.</p>
+    <p><a href="mailto:haseefch@gmail.com">haseefch@gmail.com</a> · Blackburn, UK</p></div>
+  <a class="btn solid" href="Muhammad_Haseef_Talat_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const projects=[
+ {t:"CAD design – wood marking gauge",pics:[["gauge-render","Render of the marking gauge"],["gauge-drawing","Engineering drawing of the marking gauge"]],tags:["CAD modelling","Technical drawing","Assembly"],
+  did:["Designed a wood marking gauge in CAD","Modelled each part to accurate dimensions","Produced engineering drawings and checked how the parts fit together"],
+  learn:"Built my confidence in CAD and engineering drawings, and showed me how important clear dimensions are for manufacturing."},
+ {t:"Sheet metal design – tool caddy",pics:[["caddy-render","Render of the sheet metal tool caddy"],["caddy-drawing","Flat pattern drawing of the tool caddy"]],tags:["Fusion 360","Sheet metal","Flat patterns"],
+  did:["Designed a tool caddy with Fusion 360's sheet metal tools","Created bends and folds to form the final shape","Generated a flat pattern and dimensioned drawings for manufacturing"],
+  learn:"Helped me understand how flat sheet is formed into 3D shapes, and how to draw parts so they can be made accurately."},
+ {t:"Machining – datum piece",pics:[["datum-piece","Machined aluminium datum piece with a row of drilled holes and a slot"]],tags:["Drilling","Working to drawings","Machine safety"],
+  did:["Manufactured a datum piece to an engineering drawing","Drilled multiple holes to specified dimensions","Cut a slot feature as part of the design"],
+  learn:"My holes and edges matched the drawing. Keeping the slot straight was the hardest part, and taught me how much control precision machining needs."},
+ {t:"Turning – stepped shaft",pics:[["stepped-shaft","Turned steel stepped shaft standing on a workbench"]],tags:["Lathe","Calipers","Tolerances"],
+  did:["Manufactured a stepped shaft on a lathe","Produced multiple diameters to specified dimensions","Measured regularly with calipers to stay accurate"],
+  learn:"The steps came out accurate but I slightly overcut the base. It taught me to check measurements regularly and keep control right to the end."},
+ {t:"Team project – metal desk tidy",pics:[["desk-tidy","Folded sheet metal desk tidy parts on a workshop bench"],["desk-tidy-cad","CAD render of the desk tidy"]],tags:["Team leader","Quality checks","Sheet metal"],
+  did:["Team leader on a group manufacturing project","Organised tasks and quality checks","Supported team members to keep the project on track"],
+  learn:"I kept the group project moving, but putting the team first meant I didn't fully finish my own desk tidy. It taught me to balance helping others with managing my own work."}
+];
+const card=p=>`<article class="card"><div class="pics">${p.pics.map(([f,a])=>`<img src="img/${f}.jpg" alt="${esc(a)}" loading="lazy">`).join('')}</div>
+<div class="body"><h3>${esc(p.t)}</h3><ul class="tags">${p.tags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<ul class="did">${p.did.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="learn">${esc(p.learn)}</p></div></article>`;
+const lab=`<article class="card lab"><div class="head"><h3>University lab – materials testing</h3><p>Concrete compression and tensile testing, Year 1</p></div>
+<div class="body"><ul class="tags"><li>Compression testing</li><li>Tensile testing</li><li>Lab reports</li></ul>
+<ul class="did"><li>Tested concrete cubes made with water-cement ratios of 0.4, 0.5 and 0.6</li><li>Failure loads ranged from 240 kN to 299 kN</li><li>Mixed concrete for the next session's test cubes</li><li>Carried out a tensile test in the university materials lab</li></ul>
+<p class="learn">The 0.5 mix came out strongest, which didn't match the theory that a lower ratio is stronger. I'm working out why in my lab report.</p></div></article>`;
+document.getElementById('projectGrid').innerHTML=projects.map(card).join('')+lab;
+const certs=[
+ ["arduino-foundations","Learning Arduino: Foundations","Nov 2026 · 1 hr 6 min","de91f1ed53702bf0f9d810542a1b096339f939669276b4774713f5529182fba5"],
+ ["arduino-analog","Learning Arduino: Interfacing with Analog Devices","Nov 2026 · 1 hr 34 min","0d90ee9e2ef1c32c7ad9d9d6780e6312bbb910787adbb96c7bb3a621c04588f5"],
+ ["ot-cybersecurity","Operational Technology (OT) Cybersecurity Essentials: Defending Critical Infrastructure","Nov 2026 · 59 min","dac9c0e0f7a0c3c6db815b39afd1638f480e0729ae8b71ecbb3fd43ea2a1debb"],
+ ["cybersecurity-ai","Cybersecurity Awareness: AI and Emerging Threats","Sep 2026 · 48 min","c933f5a26213f9babdf57abb24c3badd1ad52532cde7f90746707aac91d0e433"]];
+document.getElementById('certGrid').innerHTML=certs.map(([f,t,d,id])=>`<article class="cert"><img src="certs/${f}.jpg" alt="Certificate of completion: ${esc(t)}" loading="lazy">
+<div><b>${esc(t)}</b><span>LinkedIn Learning · ${esc(d)}</span><a href="certs/${f}.pdf" target="_blank" rel="noopener">View certificate</a><a href="https://www.linkedin.com/learning/certificates/${id}" target="_blank" rel="noopener">Verify</a></div></article>`).join('');
+}
+</script>
+</body>
+</html>
